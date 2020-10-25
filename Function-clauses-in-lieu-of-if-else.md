@@ -31,3 +31,7 @@ end
 def route(%{method: "GET", path: "/bears"} = conv) do
   %{ conv | resp_body: "Teddy, Smokey, Paddington" }
 end
+
+def route(%{ path: path} = conv) do
+  %{ conv | status: 404, resp_body: "No #{path} here!" }
+end
